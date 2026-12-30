@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ 深層探求者・DeeperSeeker-RS
+# 深層探求者・DeeperSeeker-RS
 ### High-Performance DeepSeek Web Reverse Proxy & CLI in Rust
 
 [![Latest Release](https://img.shields.io/github/v/release/Praveensenpai/deeperseeker-rs?style=flat-square&color=cba6f7)](https://github.com/Praveensenpai/deeperseeker-rs/releases)
@@ -12,7 +12,7 @@
 *Ultra-low latency, memory-efficient reverse proxy bridging DeepSeek's Web API to OpenAI and Claude compatible endpoints.*  
 *Rust rewrite of [DeeperSeeker](https://github.com/AmanCode22/deeperseeker) by [AmanCode22](https://github.com/AmanCode22).*
 
-[🐳 Docker](#-docker-recommended) • [⚡ Quick Start](#-quick-start) • [✨ Key Features](#-key-features) • [⚡ Why Rust?](#-why-deeperseeker-rs-rust-vs-python) • [🎥 Showcase](#-usage-showcase) • [🎨 Web Dashboard](#-web-administration-dashboard) • [🔑 DeepSeek Token Setup](#-deepseek-token-setup) • [💻 CLI Ergonomics](#-cli-ergonomics) • [📊 Token Usage Analytics](#-token-usage-analytics) • [🛠️ Admin API](#%EF%B8%8F-token-pool-admin-api) • [🏛️ Architecture](#%EF%B8%8F-architecture) • [🔌 API & Demos](#-api-usage) • [⚠️ Disclaimer](#%EF%B8%8F-disclaimer) • [🙏 Credits](#-acknowledgements--credits)
+[Docker](#-docker-recommended) • [Quick Start](#-quick-start) • [Key Features](#-key-features) • [Why Rust?](#-why-deeperseeker-rs-rust-vs-python) • [Showcase](#-usage-showcase) • [Web Dashboard](#-web-administration-dashboard) • [DeepSeek Token Setup](#-deepseek-token-setup) • [CLI Ergonomics](#-cli-ergonomics) • [Token Usage Analytics](#-token-usage-analytics) • [Admin API](#%EF%B8%8F-token-pool-admin-api) • [Architecture](#%EF%B8%8F-architecture) • [API & Demos](#-api-usage) • [Disclaimer](#%EF%B8%8F-disclaimer) • [Credits](#-acknowledgements--credits)
 
 </div>
 
@@ -24,9 +24,9 @@
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
-### 🐳 Docker (Recommended)
+### Docker (Recommended)
 
 Docker is the fastest, most reproducible way to run DeeperSeeker-RS. Your token pool, sessions, and usage history live in a named volume (`deeperseeker_data`), so upgrades never touch your data.
 
@@ -57,7 +57,7 @@ docker run -d \
   ghcr.io/praveensenpai/deeperseeker-rs:latest
 ```
 
-#### 🔄 Updating the Container
+#### Updating the Container
 
 Pull the latest image and recreate the container while keeping your database, tokens, and usage history:
 
@@ -80,7 +80,7 @@ docker run -d \
 
 All credentials and options are configured via environment variables (`DEEPSEEKER_API_KEY`, `DEEPSEEKER_ADMIN_PASS`, `DEEPSEEKER_REQUEST_GAP`). Request pacing is human-like by default: a 5s base gap with jitter, plus an occasional reading pause (`DEEPSEEKER_REQUEST_GAP_JITTER`, `DEEPSEEKER_HUMAN_PAUSE_CHANCE`, `DEEPSEEKER_HUMAN_PAUSE_MAX`).
 
-### 🪄 One-Liner Magic (Pre-Built Linux x86_64 Binary)
+### One-Liner Magic (Pre-Built Linux x86_64 Binary)
 
 Install `deeperseeker` in seconds with automatic path and asset setup:
 
@@ -88,7 +88,7 @@ Install `deeperseeker` in seconds with automatic path and asset setup:
 curl -fsSL -H "Cache-Control: no-cache" https://raw.githubusercontent.com/Praveensenpai/deeperseeker-rs/main/install.sh | bash
 ```
 
-### 🛠️ Build from Source
+### Build from Source
 
 ```bash
 # Clone the repository
@@ -106,9 +106,9 @@ The server listens on `http://127.0.0.1:4000` by default.
 
 ---
 
-## 🎥 Usage Showcase
+## Usage Showcase
 
-### 🤖 OpenCode Autonomous Coding & Tool Calls
+### OpenCode Autonomous Coding & Tool Calls
 Driving real-time coding sessions in OpenCode via `deeperseeker-rs`:
 
 <div align="center">
@@ -117,7 +117,7 @@ Driving real-time coding sessions in OpenCode via `deeperseeker-rs`:
 
 <br>
 
-### 🖥️ Interactive TUI Dashboard & Monitor (`deeperseeker status`)
+### Interactive TUI Dashboard & Monitor (`deeperseeker status`)
 Multi-horizon token telemetry, active upstream token pool status, and diagnostic health checks:
 
 <div align="center">
@@ -126,7 +126,7 @@ Multi-horizon token telemetry, active upstream token pool status, and diagnostic
 
 <br>
 
-### 🎨 Web Administration Dashboard (`/dashboard`)
+### Web Administration Dashboard (`/dashboard`)
 Dark-mode administration portal with real-time pool metrics, token management, usage breakdown, and a live SSE tail of individual requests:
 
 <div align="center">
@@ -135,7 +135,7 @@ Dark-mode administration portal with real-time pool metrics, token management, u
 
 <br>
 
-### ⚡ Standalone API Streaming Client
+### Standalone API Streaming Client
 Real-time streaming completions with reasoning blocks via standard OpenAI client libraries:
 
 <div align="center">
@@ -144,7 +144,7 @@ Real-time streaming completions with reasoning blocks via standard OpenAI client
 
 ---
 
-## 🔑 DeepSeek Token Setup
+## DeepSeek Token Setup
 
 To route requests through DeepSeek Web, obtain your user authentication token from your browser session:
 
@@ -167,30 +167,30 @@ Or paste it into the Web Dashboard at `http://localhost:4000/dashboard`.
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-- ⚡ **Zero GIL, Blazing Fast**: Engineered with Axum 0.8 and Tokio for asynchronous high-concurrency throughput.
-- 🧠 **DeepSeek V4.1 Flash**: Full streaming (SSE) and unary completions support with reasoning/thinking extraction.
-- 🔁 **Scheduler v2**: Token pool management with round-robin, least-in-flight concurrency caps, and automatic cooldown recovery.
-- 💬 **Conversation Persistence**: Multi-turn conversation signature tracking with upstream parent message pointer chaining.
-- 🛡️ **Embedded WASM PoW Solver**: Native execution of DeepSeek's cryptographic Proof-of-Work solver via `wasmtime`.
-- 📁 **Vision & File Uploads**: `/v1/files` and `/v1/files/upload` endpoints supporting documents and vision image recognition.
-- 🎭 **Claude Messages API**: Drop-in compatibility for Claude Desktop and Cursor via `/v1/messages`.
-- 📊 **Usage Analytics Engine**: Token tracking across Today, Yesterday, This Week, Month, Year, and All-Time with K/M/B formatting.
-- 🖥️ **Interactive TUI & CLI**: Multi-view Ratatui terminal dashboard, end-to-end diagnostics, and systemd service management.
-- 🎨 **Minimal Web Dashboard**: Modern dark-mode interface built with clean typography, live stats, and one-click token copy.
-- 🔑 **Per-Client API Keys & Quotas**: Issue hashed downstream keys with rolling-window token quotas, managed from the dashboard (plaintext shown once).
-- 🛠️ **Programmatic Token Pool API**: Full JSON CRUD for the upstream pool at `/api/admin/*` — list, add, swap, verify, reset, and delete tokens from scripts, cron, or CI.
-- 📈 **Prometheus Metrics**: Hand-rolled `/metrics` exposition for tokens, in-flight requests, and success/error/rate-limit counters.
-- 🧮 **Real DeepSeek Tokenizer**: Exact token accounting via the bundled HuggingFace `tokenizer.json`, with a heuristic fallback if the asset is missing.
-- 🧹 **Retention & Cleanup**: Configurable automatic pruning of stale sessions and usage history to keep SQLite lean.
-- 🛡️ **Hardened Upstream Calls**: Separate connect/read timeouts, graceful shutdown on SIGINT/SIGTERM, and `Retry-After` on 429 responses.
+- **Zero GIL, Blazing Fast**: Engineered with Axum 0.8 and Tokio for asynchronous high-concurrency throughput.
+- **DeepSeek V4.1 Flash**: Full streaming (SSE) and unary completions support with reasoning/thinking extraction.
+- **Scheduler v2**: Token pool management with round-robin, least-in-flight concurrency caps, and automatic cooldown recovery.
+- **Conversation Persistence**: Multi-turn conversation signature tracking with upstream parent message pointer chaining.
+- **Embedded WASM PoW Solver**: Native execution of DeepSeek's cryptographic Proof-of-Work solver via `wasmtime`.
+- **Vision & File Uploads**: `/v1/files` and `/v1/files/upload` endpoints supporting documents and vision image recognition.
+- **Claude Messages API**: Drop-in compatibility for Claude Desktop and Cursor via `/v1/messages`.
+- **Usage Analytics Engine**: Token tracking across Today, Yesterday, This Week, Month, Year, and All-Time with K/M/B formatting.
+- **Interactive TUI & CLI**: Multi-view Ratatui terminal dashboard, end-to-end diagnostics, and systemd service management.
+- **Minimal Web Dashboard**: Modern dark-mode interface built with clean typography, live stats, and one-click token copy.
+- **Per-Client API Keys & Quotas**: Issue hashed downstream keys with rolling-window token quotas, managed from the dashboard (plaintext shown once).
+- **Programmatic Token Pool API**: Full JSON CRUD for the upstream pool at `/api/admin/*` — list, add, swap, verify, reset, and delete tokens from scripts, cron, or CI.
+- **Prometheus Metrics**: Hand-rolled `/metrics` exposition for tokens, in-flight requests, and success/error/rate-limit counters.
+- **Real DeepSeek Tokenizer**: Exact token accounting via the bundled HuggingFace `tokenizer.json`, with a heuristic fallback if the asset is missing.
+- **Retention & Cleanup**: Configurable automatic pruning of stale sessions and usage history to keep SQLite lean.
+- **Hardened Upstream Calls**: Separate connect/read timeouts, graceful shutdown on SIGINT/SIGTERM, and `Retry-After` on 429 responses.
 
 ---
 
-## ⚡ Why DeeperSeeker-RS? (Rust vs. Python)
+## Why DeeperSeeker-RS? (Rust vs. Python)
 
-| Feature / Dimension | 🐍 Original Python (`deeperseeker`) | ⚡ Rust (`deeperseeker-rs`) |
+| Feature / Dimension |  Original Python (`deeperseeker`) |  Rust (`deeperseeker-rs`) |
 | :--- | :--- | :--- |
 | **Runtime & Dependencies** | Python 3.10+, `pip`, `venv`, `playwright`, `aiohttp` | **Zero dependencies** (single standalone ~24 MB binary) |
 | **Memory Footprint** | ~90 MB – 250 MB+ (up to 500 MB with Playwright) | **~15 MB peak RAM** (negligible memory footprint) |
@@ -203,7 +203,7 @@ Or paste it into the Web Dashboard at `http://localhost:4000/dashboard`.
 
 ---
 
-## 💻 CLI Ergonomics
+## CLI Ergonomics
 
 Inspired by high-performance developer tooling (`sys-chronicle`, Claude CLI, `uv`), `deeperseeker` provides dedicated subcommands for terminal workflows:
 
@@ -240,7 +240,7 @@ Press `q` or `Esc` to exit, `Tab` to switch views, and `r` to refresh. Use `--pl
 
 ---
 
-## 📊 Token Usage Analytics
+## Token Usage Analytics
 
 Track exact input and output token consumption aggregated across all OpenAI and Claude requests.
 
@@ -280,7 +280,7 @@ curl http://127.0.0.1:4000/v1/usage -H "Authorization: Bearer dseeker"
 
 ---
 
-## 🏛️ Architecture
+## Architecture
 
 ```text
                    ┌────────────────────────────────────────┐
@@ -317,7 +317,7 @@ curl http://127.0.0.1:4000/v1/usage -H "Authorization: Bearer dseeker"
 
 ---
 
-## ⚙️ Configuration (.env)
+## Configuration (.env)
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
@@ -342,7 +342,7 @@ curl http://127.0.0.1:4000/v1/usage -H "Authorization: Bearer dseeker"
 
 ---
 
-## 📈 Observability & Client Keys
+## Observability & Client Keys
 
 ### Prometheus Metrics
 
@@ -363,7 +363,7 @@ The master `DEEPSEEKER_API_KEY` grants unlimited access. To issue a quota-limite
 - Exhausted keys receive `429 Too Many Requests` with a `Retry-After` header.
 - Keys can be revoked or deleted at any time from the dashboard.
 
-### 🛠️ Token Pool Admin API
+### Token Pool Admin API
 
 Manage the upstream DeepSeek token pool programmatically over JSON. Every route requires the master `DEEPSEEKER_API_KEY` as a `Bearer` token; per-client keys are rejected. Raw credentials are never returned — reads expose only the masked form.
 
@@ -384,7 +384,7 @@ AUTH="Authorization: Bearer $DEEPSEEKER_API_KEY"
 BASE="http://127.0.0.1:4000"
 ```
 
-#### 🔍 Inspect the pool
+#### Inspect the pool
 
 ```bash
 # Summary counters: total / active / rate_limited / expired / in_flight
@@ -400,7 +400,7 @@ curl -s $BASE/api/admin/tokens -H "$AUTH"
 curl -s $BASE/api/admin/tokens/1 -H "$AUTH"
 ```
 
-#### ➕ Add & update
+#### Add & update
 
 ```bash
 # Add — surrounding quotes/whitespace are trimmed automatically
@@ -416,7 +416,7 @@ curl -s -X PATCH $BASE/api/admin/tokens/1 -H "$AUTH" -H "Content-Type: applicati
   -d '{"auth_token": "ey-new..."}'
 ```
 
-#### 🩺 Health, status & cleanup
+#### Health, status & cleanup
 
 ```bash
 # Probe upstream validity → ACTIVE or EXPIRED
@@ -433,7 +433,7 @@ curl -s -X POST $BASE/api/admin/tokens/1/reset -H "$AUTH"
 curl -s -X DELETE $BASE/api/admin/tokens/1 -H "$AUTH"
 ```
 
-#### 🐍 Scripted workflow
+#### Scripted workflow
 
 Verify every token and retire the dead ones — run it from cron or CI:
 
@@ -458,7 +458,7 @@ Credentials are never echoed back — reads expose only the masked form.
 
 ---
 
-## 🔌 API Usage
+## API Usage
 
 ### OpenAI Chat Completions
 
@@ -473,7 +473,7 @@ curl http://127.0.0.1:4000/v1/chat/completions \
   }'
 ```
 
-### 🤖 OpenCode Setup
+### OpenCode Setup
 
 Configure `deeperseeker-rs` as a custom provider in `~/.config/opencode/opencode.json`:
 
@@ -545,17 +545,17 @@ Then run OpenCode in any project directory and switch models via <kbd>Ctrl+P</kb
 opencode
 ```
 
-### 📋 Supported Model Identifiers (`/v1/models`)
+### Supported Model Identifiers (`/v1/models`)
 
 DeeperSeeker-RS serves DeepSeek Web through a unified model pipeline:
 
 | Model | Capabilities | Recommended Use |
 | :--- | :--- | :--- |
-| **`v4.1flash`** | 🟢 Standard Fast | Coding, agent loops & fast chat (Default) |
-| **`v4.1flash-think`** | 🧠 Deep Think | Complex logic, algorithm design & math reasoning |
-| **`v4.1flash-search`** | 🌐 Web Search | Real-time news, fresh documentation & external lookups |
-| **`v4.1flash-think-search`** | 🧠 Deep Think + 🌐 Web Search | Comprehensive reasoning backed by live internet research |
-| **`anthropic/claude-v4.1flash`** | 🟢 Claude Drop-in | Claude CLI & Claude Desktop `/v1/messages` endpoint |
+| **`v4.1flash`**|  Standard Fast | Coding, agent loops & fast chat (Default) |
+| **`v4.1flash-think`**|  Deep Think | Complex logic, algorithm design & math reasoning |
+| **`v4.1flash-search`**|  Web Search | Real-time news, fresh documentation & external lookups |
+| **`v4.1flash-think-search`**|  Deep Think +  Web Search | Comprehensive reasoning backed by live internet research |
+| **`anthropic/claude-v4.1flash`**|  Claude Drop-in | Claude CLI & Claude Desktop `/v1/messages` endpoint |
 
 ### Claude Desktop & Cursor Integration
 
@@ -572,7 +572,7 @@ Add to your `claude_desktop_config.json`:
 }
 ```
 
-### 🧪 Demo Projects & Client Examples
+### Demo Projects & Client Examples
 
 Run the bundled demonstration clients right out of the repository:
 
@@ -592,7 +592,7 @@ cargo run --example demo_stream "In 2 sentences, what is Tokio?"
 
 ---
 
-## 🎨 Web Administration Dashboard
+## Web Administration Dashboard
 
 DeeperSeeker includes a dark-mode web management interface accessible locally or across your LAN / Tailscale network:
 
@@ -623,7 +623,7 @@ DeeperSeeker includes a dark-mode web management interface accessible locally or
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-### 🔐 Authentication & Credentials
+### Authentication & Credentials
 Visiting `/dashboard` unauthenticated redirects to `/login`:
 - **Default Username**: `admin`
 - **Default Password**: `admin`
@@ -636,16 +636,16 @@ DEEPSEEKER_ADMIN_PASS="your-secure-password"
 DEEPSEEKER_SESSION_SECRET="random-32-char-secret"
 ```
 
-### 🌟 Dashboard Capabilities
-- **⚡ Live Concurrency Counter**: Real-time counter of active upstream streaming requests.
-- **🔑 In-Browser Token Extraction**: Built-in 1-click button to copy the browser DevTools extraction snippet and add tokens directly without restarting the daemon.
-- **🛡️ Token Pool State Monitor**: Visual badges for token accounts (`ACTIVE`, `RATE_LIMITED`, `COOLDOWN`) with masked keys and one-click revocation.
-- **📊 Granular Usage Breakdown**: Human-readable K/M/B summaries with raw integer hover tooltips across all time horizons.
-- **📡 Live Request Logs**: Server-sent event tail of the last 100 requests showing full input prompt, streamed output, reasoning blocks, token counts, duration, and finish reason in real time.
+### Dashboard Capabilities
+- **Live Concurrency Counter**: Real-time counter of active upstream streaming requests.
+- **In-Browser Token Extraction**: Built-in 1-click button to copy the browser DevTools extraction snippet and add tokens directly without restarting the daemon.
+- **Token Pool State Monitor**: Visual badges for token accounts (`ACTIVE`, `RATE_LIMITED`, `COOLDOWN`) with masked keys and one-click revocation.
+- **Granular Usage Breakdown**: Human-readable K/M/B summaries with raw integer hover tooltips across all time horizons.
+- **Live Request Logs**: Server-sent event tail of the last 100 requests showing full input prompt, streamed output, reasoning blocks, token counts, duration, and finish reason in real time.
 
 ---
 
-## ⚠️ Disclaimer
+## Disclaimer
 
 > [!CAUTION]
 > **Educational & Personal Research Only**  
@@ -655,7 +655,7 @@ DEEPSEEKER_SESSION_SECRET="random-32-char-secret"
 
 ---
 
-## 🙏 Acknowledgements & Credits
+## Acknowledgements & Credits
 
 This project is a high-performance Rust reimplementation built on the reverse-engineering foundation established by the open-source community:
 
@@ -664,7 +664,7 @@ This project is a high-performance Rust reimplementation built on the reverse-en
 
 ---
 
-## 📜 License
+## License
 
 Licensed under the MIT License. Educational and personal research purposes only.  
 © Praveen Senpai ([@Praveensenpai](https://github.com/Praveensenpai))
