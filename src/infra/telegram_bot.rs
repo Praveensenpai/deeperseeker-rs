@@ -20,12 +20,8 @@ pub fn start_telegram_bot_poller(state: AppState) -> tokio::task::JoinHandle<()>
             }
 
             if registered_token.as_deref() != Some(&settings.bot_token) {
-                ensure_bot_commands_registered(
-                    &client,
-                    &settings.bot_token,
-                    &mut registered_token,
-                )
-                .await;
+                ensure_bot_commands_registered(&client, &settings.bot_token, &mut registered_token)
+                    .await;
             }
 
             match client.get_updates(&settings.bot_token, offset, 25).await {

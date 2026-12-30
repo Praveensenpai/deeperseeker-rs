@@ -148,7 +148,11 @@ fn test_default_bot_commands_validity() {
         assert!(!cmd.description.is_empty() && cmd.description.len() <= 256);
 
         // Unique command check
-        assert!(seen.insert(cmd.command), "Duplicate command: {}", cmd.command);
+        assert!(
+            seen.insert(cmd.command),
+            "Duplicate command: {}",
+            cmd.command
+        );
     }
 
     assert!(seen.contains("start"));
